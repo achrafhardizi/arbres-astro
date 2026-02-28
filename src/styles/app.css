@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2c3e50;
+  --color-secondary: #34495e;
+  --color-accent: #3498db;
+  --color-success: #27ae60;
+  --color-danger: #e74c3c;
+  --color-warning: #f39c12;
+  --color-light: #ecf0f1;
+  --color-dark: #2c3e50;
+  --font-serif: Georgia, Times New Roman, serif;
+  --font-mono: Courier New, monospace;
+}
+
+@layer components {
+  h2 {
+    @apply text-3xl text-primary font-normal border-b-2 border-gray-200 pb-2 mb-6 mt-12;
+  }
+  h3 {
+    @apply text-2xl text-secondary font-normal mt-8 mb-4;
+  }
+  h4 {
+    @apply text-xl text-gray-800 font-medium mt-6 mb-3;
+  }
+  p {
+    @apply mb-4 text-lg;
+  }
+  ul, ol {
+    @apply mb-4 ml-6;
+  }
+  ul {
+    @apply list-disc;
+  }
+  ol {
+    @apply list-decimal;
+  }
+  li {
+    @apply mb-2 pl-2;
+  }
+  pre {
+    @apply bg-gray-100 p-4 rounded-lg overflow-x-auto border border-gray-300 font-mono text-sm shadow-inner my-4;
+  }
+  code {
+    @apply font-mono text-pink-600 bg-pink-50 px-1 py-0.5 rounded text-sm;
+  }
+  /* Specific overrides for code blocks to look like the original */
+  pre code {
+    @apply bg-transparent text-gray-800 p-0;
+  }
+  .card {
+    @apply bg-white border border-gray-300 rounded-lg p-6 mb-6 shadow-sm;
+  }
+  .definition-box {
+    @apply bg-gray-100 border-l-4 border-accent p-4 my-6 italic;
+  }
+  .complexity-box {
+    @apply bg-yellow-50 border-l-4 border-warning p-4 my-6;
+  }
+
+  /* Table Styles */
+  table {
+    @apply w-full border-collapse my-6 border border-gray-200 shadow-sm;
+  }
+  th {
+    @apply bg-gray-50 border border-gray-200 p-3 text-left font-bold text-primary;
+  }
+  td {
+    @apply border border-gray-200 p-3 text-left align-top;
+  }
+  tr:nth-child(even) {
+    @apply bg-gray-50/50;
+  }
+}

@@ -1,0 +1,313 @@
+---
+layout: ../layouts/Layout.astro
+title: "Les Arbres en Informatique"
+---
+import { TreeVisualizer } from '../components/TreeVisualizer';
+import { GeneralTreeDemo } from '../components/GeneralTreeDemo';
+import { RotationDemo } from '../components/RotationDemo';
+import { RBTRepairDemo } from '../components/RBTRepairDemo';
+
+<section id="introduction" class="active">
+
+## Bienvenue dans le Guide des Arbres
+
+<div class="card">
+Les **arbres** sont des structures de données fondamentales en informatique. Ils permettent d'organiser et de manipuler efficacement des données hiérarchiques.
+
+Ce guide interactif couvre tout le programme du cours "Les Arbres", incluant :
+*   Les **concepts fondamentaux** (hauteur, profondeur, équilibre)
+*   Les **Arbres Binaires de Recherche (ABR)** avec implémentation complète
+*   Les **parcours d'arbres** (Préfixe, Infixe, Postfixe, Largeur)
+*   Les **Arbres Rouge-Noir** (Règles, Rotations, Insertion)
+*   Des **exercices corrigés** et un quiz interactif
+</div>
+
+<div class="definition-box">
+    **Objectif pédagogique :** Comprendre visuellement le fonctionnement des arbres et maîtriser leur implémentation en langage C.
+</div>
+
+</section>
+
+<section id="generalites">
+
+## 1. Généralités et Terminologie
+
+<div class="card">
+### Définitions de Base
+
+| Terme | Définition |
+|-------|------------|
+| **Racine** | Le nœud unique sans parent (Niveau 0). |
+| **Feuille** | Un nœud sans enfants (Degré 0). |
+| **Degré** | Nombre de fils d'un nœud. |
+| **Arbre Binaire** | Chaque nœud a au maximum 2 fils (gauche et droit). |
+| **Sous-arbre** | Arbre formé par un nœud et tous ses descendants. |
+
+### Métriques Clés
+
+<div class="grid md:grid-cols-2 gap-4">
+<div class="bg-gray-50 p-4 rounded border">
+#### Profondeur (Niveau)
+Nombre de liens depuis la racine.
+*   `niveau(racine) = 0`
+*   `niveau(N) = niveau(père(N)) + 1`
+</div>
+<div class="bg-gray-50 p-4 rounded border">
+#### Hauteur
+Longueur du chemin le plus long vers une feuille.
+*   `hauteur(feuille) = 0`
+*   `hauteur(N) = 1 + max(h_gauche, h_droit)`
+</div>
+</div>
+</div>
+
+### Visualisation Interactive : Hauteur vs Profondeur
+Utilisez l'onglet **"Hauteur vs Profondeur"** ci-dessous et survolez les nœuds pour bien saisir la différence.
+
+<GeneralTreeDemo client:visible />
+
+<div class="card">
+### Arbre Binaire Complet
+Un arbre binaire est **complet** si toutes ses feuilles sont à la même profondeur *H*.
+
+**Formules Importantes :**
+*   Nombre de nœuds : N = 2^(H+1) - 1
+*   Hauteur : H = log₂(N + 1) - 1
+
+*(Note : Dans certains cours, la hauteur d'une feuille est 1, ajustez les formules en conséquence).*
+</div>
+
+</section>
+
+<section id="abr">
+
+## 2. Arbres Binaires de Recherche (ABR)
+
+<div class="card">
+### Propriété Fondamentale
+Pour tout nœud *N* :
+1.  Toutes les valeurs du sous-arbre **gauche** sont ≤ valeur(*N*).
+2.  Toutes les valeurs du sous-arbre **droit** sont > valeur(*N*).
+
+Cette structure permet de réaliser des recherches dichotomiques efficaces.
+</div>
+
+### Visualiseur ABR & Code C
+Interagissez avec l'arbre à gauche. Le code C correspondant à l'opération effectuée s'affiche dynamiquement à droite.
+
+<TreeVisualizer client:visible />
+
+<div class="card">
+### Implémentation Complète
+
+<details>
+<summary class="font-bold cursor-pointer text-primary">Voir la structure de données `noeud`</summary>
+```c
+typedef int element;
+
+struct noeud {
+    element valeur;
+    struct noeud * filsG;
+    struct noeud * filsD;
+};
+
+typedef struct noeud noeud, * arbreB;
+
+// Création d'un nœud
+arbreB creeNoeud(element val, arbreB fg, arbreB fd) {
+    arbreB a = malloc(sizeof(noeud));
+    a->valeur = val;
+    a->filsG = fg;
+    a->filsD = fd;
+    return a;
+}
+```
+</details>
+
+<details>
+<summary class="font-bold cursor-pointer text-primary">Voir la fonction `Hauteur`</summary>
+```c
+int Hauteur(arbreB T) {
+    if (T == NULL) return 0;
+    // +1 car on compte souvent les nœuds ou convention hauteur feuille=1
+    return 1 + max(Hauteur(T->filsG), Hauteur(T->filsD));
+}
+```
+</details>
+
+<details>
+<summary class="font-bold cursor-pointer text-primary">Voir la fonction `Minimum` (Itératif)</summary>
+```c
+arbreB getmin(arbreB a) {
+    arbreB courant = a;
+    while (courant && courant->filsG) {
+        courant = courant->filsG;
+    }
+    return courant;
+}
+```
+</details>
+
+</div>
+
+</section>
+
+<section id="parcours">
+
+## 3. Parcours d'Arbres
+
+<div class="card">
+### Types de Parcours (DFS & BFS)
+
+1.  **Préfixe (RGD)** : Racine → Gauche → Droit.
+2.  **Infixe (GRD)** : Gauche → Racine → Droit. *(Trie les valeurs dans un ABR !)*
+3.  **Postfixe (GDR)** : Gauche → Droit → Racine.
+4.  **En Largeur** : Niveau par niveau (utilise une file).
+
+*Utilisez les boutons "Parcours" dans le visualiseur ci-dessus pour voir l'animation étape par étape.*
+</div>
+
+</section>
+
+<section id="rouge-noir">
+
+## 4. Arbres Rouge-Noir (Red-Black Trees)
+
+<div class="card">
+### Pourquoi ?
+Les ABR peuvent devenir dégénérés (forme de liste), rendant la recherche en O(N). Les arbres Rouge-Noir garantissent un équilibre approximatif pour une complexité toujours en O(log N).
+
+### Les 4 Règles d'Or
+1.  🔴⚫ Chaque nœud est soit **Rouge**, soit **Noir**.
+2.  ⚫ La **Racine** est toujours **Noire**.
+3.  ⛔ Si un nœud est **Rouge**, ses deux enfants sont **Noirs** (Pas de rouges consécutifs).
+4.  ⚖️ Tout chemin d'un nœud vers une feuille contient le même nombre de nœuds **Noirs**.
+</div>
+
+### Rotations
+
+Les rotations sont des opérations locales qui réorganisent l'arbre tout en préservant la propriété d'ABR.
+
+<RotationDemo client:visible />
+
+<div class="grid md:grid-cols-2 gap-6">
+<div class="code-container">
+### Rotation Gauche
+```c
+void rotation_gauche(struct noeud* p) {
+    struct noeud* y = p->droit;
+    p->droit = y->gauche;
+    
+    if (y->gauche != NULL) y->gauche->parent = p;
+    y->parent = p->parent;
+    
+    if (p->parent == NULL) root = y;
+    else if (p == p->parent->gauche) p->parent->gauche = y;
+    else p->parent->droit = y;
+    
+    y->gauche = p;
+    p->parent = y;
+}
+```
+</div>
+<div class="code-container">
+### Rotation Droite
+```c
+void rotation_droite(struct noeud* p) {
+    struct noeud* y = p->gauche;
+    p->gauche = y->droit;
+    
+    if (y->droit != NULL) y->droit->parent = p;
+    y->parent = p->parent;
+    
+    if (p->parent == NULL) root = y;
+    else if (p == p->parent->droit) p->parent->droit = y;
+    else p->parent->gauche = y;
+    
+    y->droit = p;
+    p->parent = y;
+}
+```
+</div>
+</div>
+
+<div class="card">
+### Cas de Réparation (Insertion)
+
+Lorsqu'on insère un nœud (toujours **Rouge** au départ), on peut violer la règle 3 (Rouge-Rouge). Utilisez le simulateur ci-dessous pour voir comment on résout ces conflits.
+
+<RBTRepairDemo client:visible />
+
+*   **Cas 1 (Racine)** : On colorie simplement en Noir.
+*   **Cas 2 (Père Noir)** : Rien à faire ✅.
+*   **Cas 3 (Oncle Rouge)** : Recoloriage (Père & Oncle → Noir, Grand-Père → Rouge).
+*   **Cas 4 (Oncle Noir)** : Rotation (Simple ou Double) + Recoloriage.
+
+<details>
+<summary class="cursor-pointer text-accent font-bold">Voir le code de réparation (Cas 3 - Oncle Rouge)</summary>
+```c
+void insertion_cas3(struct noeud *n) {
+    n->parent->couleur = NOIR;
+    oncle(n)->couleur = NOIR;
+    grandparent(n)->couleur = ROUGE;
+    insertion_repare_arbre(grandparent(n)); // Récursif vers le haut
+}
+```
+</details>
+</div>
+
+</section>
+
+<section id="exercices">
+
+## 5. Exercices Corrigés
+
+<div class="card">
+### Exercice 1 : Compter les feuilles
+Écrivez une fonction qui retourne le nombre de feuilles d'un arbre.
+
+<details>
+<summary class="cursor-pointer font-bold text-success mt-2">Voir la solution</summary>
+```c
+// Vérifie si un noeud est une feuille
+bool EstFeuille(ArbreB T) {
+    return (T != NULL && T->filsG == NULL && T->filsD == NULL);
+}
+
+// Compte récursif
+int NbFeuilles(ArbreB T) {
+    if(T == NULL) return 0;
+    if (EstFeuille(T)) return 1;
+    return NbFeuilles(T->filsG) + NbFeuilles(T->filsD);
+}
+```
+</details>
+</div>
+
+<div class="card">
+### Exercice 2 : Éléments dans un intervalle
+Compter le nombre de nœuds dont la valeur est comprise entre `min` et `max` (inclus).
+
+<details>
+<summary class="cursor-pointer font-bold text-success mt-2">Voir la solution optimisée ABR</summary>
+```c
+int compteIntervalle(ArbreB a, int min, int max) {
+    if (a == NULL) return 0;
+    
+    // Si val < min, tout le sous-arbre gauche est trop petit -> on va à droite
+    if (a->valeur < min) 
+        return compteIntervalle(a->filsD, min, max);
+    
+    // Si val > max, tout le sous-arbre droit est trop grand -> on va à gauche
+    if (a->valeur > max) 
+        return compteIntervalle(a->filsG, min, max);
+    
+    // Sinon, on compte ce nœud + les deux côtés
+    return 1 + compteIntervalle(a->filsG, min, max) 
+             + compteIntervalle(a->filsD, min, max);
+}
+```
+</details>
+</div>
+
+</section>

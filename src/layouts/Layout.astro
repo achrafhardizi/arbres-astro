@@ -1,0 +1,51 @@
+---
+interface Props {
+	title?: string;
+    frontmatter?: {
+        title: string;
+    };
+}
+
+const { title, frontmatter } = Astro.props;
+const pageTitle = title || frontmatter?.title || "Les Arbres en Informatique";
+---
+
+<!doctype html>
+<html lang="fr" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Guide interactif sur les arbres en informatique" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+        <link rel="stylesheet" href="/src/styles/app.css" />
+		<title>{pageTitle}</title>
+	</head>
+	<body class="bg-gray-50 text-gray-800 font-serif leading-relaxed">
+		<header class="bg-primary text-white py-8 border-b-4 border-accent shadow-lg">
+			<div class="container mx-auto px-4 text-center">
+				<h1 class="text-4xl md:text-5xl font-light tracking-wide mb-2">{pageTitle}</h1>
+				<p class="text-lg opacity-90 italic">Guide interactif pour comprendre les structures de données arborescentes</p>
+			</div>
+		</header>
+
+		<nav class="bg-secondary sticky top-0 z-50 shadow-md">
+			<ul class="flex flex-wrap justify-center list-none p-0 m-0">
+				<li><a href="/#introduction" class="block text-white py-4 px-6 hover:bg-white/10 border-b-4 border-transparent hover:border-accent transition">Introduction</a></li>
+				<li><a href="/#generalites" class="block text-white py-4 px-6 hover:bg-white/10 border-b-4 border-transparent hover:border-accent transition">Généralités</a></li>
+				<li><a href="/#abr" class="block text-white py-4 px-6 hover:bg-white/10 border-b-4 border-transparent hover:border-accent transition">ABR</a></li>
+				<li><a href="/#rouge-noir" class="block text-white py-4 px-6 hover:bg-white/10 border-b-4 border-transparent hover:border-accent transition">Rouge-Noir</a></li>
+				<li><a href="/quiz" class="block text-white py-4 px-6 hover:bg-white/10 border-b-4 border-transparent hover:border-accent transition font-bold text-accent">Quiz Complet</a></li>
+			</ul>
+		</nav>
+
+		<main class="container mx-auto px-4 py-8 max-w-6xl">
+			<slot />
+		</main>
+
+		<footer class="bg-primary text-white text-center py-8 mt-12 border-t-4 border-accent">
+			<p>&copy; {new Date().getFullYear()} - Guide Interactif des Arbres en Informatique</p>
+			<p class="mt-2 text-sm opacity-70">Conçu pour l'apprentissage académique</p>
+		</footer>
+	</body>
+</html>
