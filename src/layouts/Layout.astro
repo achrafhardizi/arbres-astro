@@ -1,4 +1,6 @@
 ---
+import '../styles/app.css';
+
 interface Props {
 	title?: string;
     frontmatter?: {
@@ -18,7 +20,6 @@ const pageTitle = title || frontmatter?.title || "Les Arbres en Informatique";
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-        <link rel="stylesheet" href="/src/styles/app.css" />
 		<title>{pageTitle}</title>
 	</head>
 	<body class="bg-gray-50 text-gray-800 font-serif leading-relaxed">
